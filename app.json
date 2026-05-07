@@ -1,30 +1,48 @@
 {
   "expo": {
     "name": "ORC",
-    "slug": "ORC",
-    "version": "1.0.0",
+    "slug": "orc-orchestrator",
+    "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#0a0f0a"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.orc.orchestrator",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "ORC uses your microphone for push-to-talk voice commands.",
+        "NSSpeechRecognitionUsageDescription": "ORC uses speech recognition to convert your voice commands to text."
+      }
     },
     "android": {
+      "package": "com.orc.orchestrator",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#0a0f0a"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "RECORD_AUDIO",
+        "INTERNET"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-av",
+        {
+          "microphonePermission": "ORC uses your microphone for push-to-talk voice commands."
+        }
+      ]
+    ]
   }
 }
